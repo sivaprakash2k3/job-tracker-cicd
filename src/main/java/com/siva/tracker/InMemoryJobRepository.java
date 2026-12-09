@@ -5,11 +5,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 @Repository
-@Profile("!aws")
+@Profile("!aws & !postgres")
 public class InMemoryJobRepository implements JobRepository {
     private final Map<String, JobApplication> store = new ConcurrentHashMap<>();
 
